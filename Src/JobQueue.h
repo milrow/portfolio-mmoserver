@@ -3,6 +3,9 @@
 #include <queue>
 #include <vector>
 #include <mutex>
+#include <memory>
+#include <condition_variable>
+#include <cstdint>
 
 using namespace std;
 

@@ -1,0 +1,26 @@
+{
+  "monsters": [
+    {
+      "idx": 1,
+      "id": 1,
+      "name": "Wolf",
+      "max_hp": 100,
+      "max_mp": 10,
+      "attack": 9,
+      "defense": 4,
+      "speed": 5.0,
+      "exp": 10
+    },
+    {
+      "idx": 2,
+      "id": 2,
+      "name": "Slime",
+      "max_hp": 130,
+      "max_mp": 10,
+      "attack": 4,
+      "defense": 7,
+      "speed": 2.0,
+      "exp": 5
+    }
+  ]
+}

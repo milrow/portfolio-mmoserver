@@ -1,5 +1,6 @@
 #include "PacketHandler.h"
 #include "SessionManager.h"
+#include "PacketHandlerUtility.h"
 
 PacketHandlerFunc DbPacketHandler::_handlers[65535];
 
@@ -67,18 +68,35 @@ bool DbPacketHandler::Handle_D2S_EnterWorld(SessionRef& s, BYTE* b, int32_t l)
 		return false;
 	}
 
-	auto player =  ObjectManager::GetInstance().SpawnPlayer(s);
-	if(player == nullptr)
+	uint32_t result = dbPacket.result();
+	
+	if (result == 0)
 	{
-		return false;
-	}
-	player->SetPosition(Position(dbPacket.posx(), dbPacket.posy(), dbPacket.posz(), dbPacket.yaw()));
+		wstring name = Utf8ToWstring(dbPacket.character().name());
+		auto player = ObjectManager::GetInstance().SpawnPlayer(s, dbPacket.character().id(), name);
+		if (player == nullptr)
+		{
+			return false;
+		}
+		player->SetPosition(Position(dbPacket.posx(), dbPacket.posy(), dbPacket.posz(), dbPacket.yaw()));
 
-	s->_objectId = player->GetObjectId();
+		auto statRef = dbPacket.character().stats();
+		player->SetStats(Stats(
+			statRef.hp(),
+			statRef.max_hp(),
+			statRef.mp(),
+			statRef.max_mp(),
+			statRef.attack(),
+			statRef.defense(),
+			statRef.speed()
+		));
+
+		s->_objectId = player->GetObjectId();
+	}
 
 	Protocol::S2C_EnterWorld packet;
-	packet.set_result(dbPacket.result());
-	packet.set_objectid(player->GetObjectId());
+	packet.set_result(result);
+	packet.set_objectid(s->_objectId);
 
 	packet.set_posx(dbPacket.posx());
 	packet.set_posy(dbPacket.posy());

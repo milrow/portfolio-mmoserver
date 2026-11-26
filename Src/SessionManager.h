@@ -35,11 +35,7 @@ public:
 
 		//printf("Current Queue Size: %llu\n", _sessions.size());
 
-		if (_sessions.empty()) {
-			//printf("Critical Error: Session Pool is Empty!\n");
-			return nullptr;
-		}
-		
+
 		return session;
 	}
 

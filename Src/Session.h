@@ -61,7 +61,15 @@ public:
         _socket = INVALID_SOCKET;
         _sessionId = 0;
         _isLoggedIn = false;
+        _accountId = 0;
+        _objectId = 0;
+        _recvBuff.OnRead(_recvBuff.DataSize());
         _recvBuff.Clean();
+        _isSending = false;
+        _sendQueue = {};
+        _sendingList.clear();
+        _wsaBufs.clear();
+        memset(&_sendIoInfo.overlapped, 0, sizeof(OVERLAPPED));
         memset(&_recvIoInfo.overlapped, 0, sizeof(OVERLAPPED));
     }
 

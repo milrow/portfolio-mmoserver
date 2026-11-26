@@ -23,3 +23,6 @@ S2C,DeleteCharacter,115
 C2S,EnterWorld,116
 S2C,EnterWorld,117
 D2S,EnterWorld,1004
+C2S,Attack,118
+S2C,AttackResult,119
+S2C,SpawnObjects,120

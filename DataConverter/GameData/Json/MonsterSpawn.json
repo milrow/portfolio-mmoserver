@@ -1,0 +1,20 @@
+{
+  "monster_spawns": [
+    {
+      "idx": 1,
+      "monster_idx": 1,
+      "pos_x": 1.0,
+      "pos_y": 1.0,
+      "pos_z": 1.0,
+      "yaw": 0.0
+    },
+    {
+      "idx": 2,
+      "monster_idx": 2,
+      "pos_x": 2.0,
+      "pos_y": 2.0,
+      "pos_z": 1.0,
+      "yaw": 0.0
+    }
+  ]
+}

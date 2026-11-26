@@ -14,7 +14,7 @@ using WorldGrid = vector<Cell>;
 class WorldManager
 {
 private:
-
+	WorldGrid _worldGrid;
 
 public:
 	static WorldManager& GetInstance() 
@@ -23,6 +23,7 @@ public:
 		return _instance;
 	}
 
+	void Init();
 	void Update();
 };
 

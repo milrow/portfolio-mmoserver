@@ -1,0 +1,22 @@
+namespace GameData;
+
+table Monster
+{
+	idx:uint;
+    id:uint;
+    name:string;
+    max_hp:uint;
+    max_mp:uint;
+    attack:uint;
+	defense:uint;
+    speed:float;
+    exp:uint;
+}
+
+table MonsterTable
+{
+    monsters:[Monster];
+}
+
+root_type MonsterTable;
+file_identifier "MONS";

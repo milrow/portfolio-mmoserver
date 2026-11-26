@@ -12,11 +12,12 @@ C2S,Move,,float,posY,2
 C2S,Move,,float,posZ,3
 C2S,Move,,float,yaw,4
 S2C,BroadcastMove,,uint32,objectId,1
-S2C,BroadcastMove,,float,posX,2
-S2C,BroadcastMove,,float,posY,3
-S2C,BroadcastMove,,float,posZ,4
-S2C,BroadcastMove,,float,yaw,5
-C2S,Jump,,uint32,objectId,1
+S2C,BroadcastMove,,string,name,2
+S2C,BroadcastMove,,float,posX,3
+S2C,BroadcastMove,,float,posY,4
+S2C,BroadcastMove,,float,posZ,5
+S2C,BroadcastMove,,float,yaw,6
+C2S,Jump,,uint32,,
 S2C,BroadcastJump,,uint32,objectId,1
 C2S,LeaveGame,,uint32,sessionId,1
 S2C,LeaveGame,,uint32,sessionId,1
@@ -35,7 +36,7 @@ C2S,DeleteCharacter,,uint32,characterId,1
 S2C,DeleteCharacter,,uint32,result,1
 C2S,EnterWorld,,uint32,characterId,1
 S2C,EnterWorld,,uint32,result,1
-S2C,EnterWorld,,uint64,objectId,2
+S2C,EnterWorld,,uint32,objectId,2
 S2C,EnterWorld,,WorldCharacter,character,3
 S2C,EnterWorld,,float,posX,4
 S2C,EnterWorld,,float,posY,5
@@ -54,3 +55,36 @@ D2S,EnterWorld,,float,yaw,7
 ,WorldCharacter,,uint32,id,1
 ,WorldCharacter,,string,name,2
 ,WorldCharacter,,uint32,level,3
+,WorldCharacter,,Stats,stats,4
+,Stats,,uint32,hp,1
+,Stats,,uint32,max_hp,2
+,Stats,,uint32,mp,3
+,Stats,,uint32,max_mp,4
+,Stats,,uint32,attack,5
+,Stats,,uint32,defense,6
+,Stats,,float,speed,7
+S2C,SpawnPlayer,,uint32,objectId,1
+C2S,Attack,,uint32,attackerId ,1
+C2S,Attack,repeated,uint32,candidate_target_Ids,2
+C2S,Attack,,float,pos_x,3
+C2S,Attack,,float,pos_y,4
+C2S,Attack,,float,pos_z,5
+C2S,Attack,,float,dir_x,6
+C2S,Attack,,float,dir_y,7
+C2S,Attack,,float,dir_z,8
+C2S,Attack,,uint32,client_action_Id,9
+S2C,AttackResult,,uint32,attackerId ,1
+S2C,AttackResult,,uint32,attackId ,2
+S2C,AttackResult,,uint32,clientActionId,3
+S2C,AttackResult,repeated,AttackHitResult,hits,4
+,AttackHitResult,,uint32,defenderId,1
+,,,uint32,resultType,2
+,,,uint32,defenderHp,3
+,,,uint32,defenderMaxHp,4
+,,,bool,isCritical,5
+,,,bool,isDead,6
+,,,float,hitPosX,7
+,,,float,hitPosY,8
+,,,float,hitPosZ,9
+S2C,SpawnObjects,repeated,WorldCharacter,characters,1
+S2C,SpawnObjects,repeated,WorldMonster,monsters,2

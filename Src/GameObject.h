@@ -13,6 +13,13 @@ struct Position
 	float yaw = 0.0f;
 };
 
+struct Direction
+{
+	float dirx = 0.0f;
+	float diry = 0.0f;
+	float dirz = 0.0f;
+};
+
 enum class ObjectType : uint8_t
 {
 	None = 0,

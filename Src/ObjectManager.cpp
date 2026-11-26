@@ -1,16 +1,16 @@
 #include "ObjectManager.h"
 
-shared_ptr<Player> ObjectManager::SpawnPlayer(shared_ptr<Session> session)
+shared_ptr<Player> ObjectManager::SpawnPlayer(shared_ptr<Session> session, uint64_t characterId, wstring name)
 {
 	unique_lock<shared_mutex> lock(_mutex);
-	const uint64_t playerId = _idGenerator.fetch_add(1);
-	shared_ptr<Player> player = make_shared<Player>(session, playerId);
-	_objects[playerId] = player;
+	const uint32_t objectId = _idGenerator.fetch_add(1);
+	shared_ptr<Player> player = make_shared<Player>(session, characterId, objectId, name);
+	_objects[objectId] = player;
 
-    return player;
+	return player;
 }
 
-bool ObjectManager::RemovePlayer(uint64_t playerId)
+bool ObjectManager::RemovePlayer(uint32_t playerId)
 {
 	unique_lock<shared_mutex> lock(_mutex);
 
@@ -19,15 +19,25 @@ bool ObjectManager::RemovePlayer(uint64_t playerId)
 	return true;
 }
 
-void ObjectManager::Despawn(uint64_t objectId)
+shared_ptr<Monster> ObjectManager::SpawnMonster(GameData::Monster& data)
 {
 	unique_lock<shared_mutex> lock(_mutex);
-	if(_objects.find(objectId) != _objects.end()) {
+	const uint32_t objectId = _idGenerator.fetch_add(1);
+	shared_ptr<Monster> monster = make_shared<Monster>(data);
+	_objects[objectId] = monster;
+
+	return monster;
+}
+
+void ObjectManager::Despawn(uint32_t objectId)
+{
+	unique_lock<shared_mutex> lock(_mutex);
+	if (_objects.find(objectId) != _objects.end()) {
 		_objects.erase(objectId);
 	}
 }
 
-shared_ptr<GameObject> ObjectManager::Find(uint64_t objectId)
+shared_ptr<GameObject> ObjectManager::Find(uint32_t objectId)
 {
 	shared_lock<shared_mutex> lock(_mutex);
 	auto it = _objects.find(objectId);
@@ -37,35 +47,26 @@ shared_ptr<GameObject> ObjectManager::Find(uint64_t objectId)
 	return nullptr;
 }
 
-void ObjectManager::UpdatePlayerPosition(uint64_t objectId, const Position& position)
+void ObjectManager::UpdatePlayerPosition(uint32_t objectId, const Position& position)
 {
 	unique_lock<shared_mutex> lock(_mutex);
-	try
+
+	auto it = _objects.find(objectId);
+	if (it == _objects.end())
 	{
-		auto it = _objects.find(objectId);
-		if (it == _objects.end())
-		{
-			return;
-		}
-
-		if (it->second->GetObjectType() != ObjectType::Player)
-		{
-			return;
-		}
-
-		it->second->SetPosition(position);
-
-		_dirtyPositionObjects.insert(objectId);
-
 		return;
 	}
-	catch (const std::exception&)
+
+	if (it->second->GetObjectType() != ObjectType::Player)
 	{
-
+		return;
 	}
-	
 
+	it->second->SetPosition(position);
 
+	_dirtyPositionObjects.insert(objectId);
+
+	return;
 }
 
 vector<PlayerPositionSnapshot> ObjectManager::FlushDirtyPlayerPositions()
@@ -97,3 +98,5 @@ vector<PlayerPositionSnapshot> ObjectManager::FlushDirtyPlayerPositions()
 
 	return snapshots;
 }
+
+

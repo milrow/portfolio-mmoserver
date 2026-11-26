@@ -11,4 +11,5 @@ void ClientPacketHandler::Init()
     Register(Protocol::ID_C2S_CharacterList, Handle_C2S_CharacterList);
     Register(Protocol::ID_C2S_DeleteCharacter, Handle_C2S_DeleteCharacter);
     Register(Protocol::ID_C2S_EnterWorld, Handle_C2S_EnterWorld);
+    Register(Protocol::ID_C2S_Attack, Handle_C2S_Attack);
 }

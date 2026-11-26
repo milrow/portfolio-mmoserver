@@ -2,17 +2,17 @@
 
 const wchar_t* UpdateCharacterPositionDbJob::GetQuery()
 {
-    return L"{Call SP_UpdateCharacterPosition (?, ?, ?, ?, ?)}";
+    return L"{Call SP_UpdateCharacterPosition (?, ?, ?, ?, ?, ?)}";
 }
 
 void UpdateCharacterPositionDbJob::BindParameters(SQLHSTMT hStmt)
 {
     ::SQLBindParameter(
         hStmt,
+        1,
         SQL_PARAM_INPUT,
         SQL_C_SBIGINT,
         SQL_BIGINT,
-        1,
         0,
         0,
         &_characterId,
@@ -22,10 +22,10 @@ void UpdateCharacterPositionDbJob::BindParameters(SQLHSTMT hStmt)
 
     ::SQLBindParameter(
         hStmt,
+        2,
         SQL_PARAM_INPUT,
         SQL_C_SLONG,
         SQL_INTEGER,
-        2,
         0,
         0,
         &_mapId,
@@ -35,10 +35,10 @@ void UpdateCharacterPositionDbJob::BindParameters(SQLHSTMT hStmt)
 
     ::SQLBindParameter(
         hStmt,
+        3,
         SQL_PARAM_INPUT,
         SQL_C_FLOAT,
         SQL_FLOAT,
-        3,
         0,
         0,
         &_position.posx,
@@ -48,10 +48,10 @@ void UpdateCharacterPositionDbJob::BindParameters(SQLHSTMT hStmt)
 
     ::SQLBindParameter(
         hStmt,
+        4,
         SQL_PARAM_INPUT,
         SQL_C_FLOAT,
         SQL_FLOAT,
-        4,
         0,
         0,
         &_position.posy,
@@ -61,10 +61,10 @@ void UpdateCharacterPositionDbJob::BindParameters(SQLHSTMT hStmt)
 
     ::SQLBindParameter(
         hStmt,
+        5,
         SQL_PARAM_INPUT,
         SQL_C_FLOAT,
         SQL_FLOAT,
-        5,
         0,
         0,
         &_position.posz,
@@ -74,10 +74,10 @@ void UpdateCharacterPositionDbJob::BindParameters(SQLHSTMT hStmt)
 
     ::SQLBindParameter(
         hStmt,
+        6,
         SQL_PARAM_INPUT,
         SQL_C_FLOAT,
-        SQL_FLOAT,
-        6,
+        SQL_FLOAT,    
         0,
         0,
         &_position.yaw,
@@ -92,6 +92,11 @@ void UpdateCharacterPositionDbJob::Excute(DbConnection* conn)
 
     if (conn->Prepare(GetQuery()) && conn->ExcutePrepared() && conn->Fetch())
     {
+		int result = conn->GetIntData(1);
 
+        if (result == 1)
+        {
+            return;
+        }
     }
 }

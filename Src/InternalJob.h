@@ -1,8 +1,8 @@
 #pragma once
 
-class IntenalJob
+class InternalJob
 {
 public:
-	virtual ~IntenalJob() {};
+	virtual ~InternalJob() {};
 	virtual void Excute() = 0;
 };

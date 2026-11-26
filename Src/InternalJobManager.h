@@ -17,10 +17,12 @@ public:
 	
 public:
 	void Init();
-	void PushJob(shared_ptr<IntenalJob> job) { return _queue.Push(job); }
+	void PushJob(shared_ptr<InternalJob> job) { return _queue.Push(job); }
+
+	void IntenalJobWorkerThread();
 
 private:
-	JobQueue<IntenalJob> _queue;
+	JobQueue<InternalJob> _queue;
 };
 
 

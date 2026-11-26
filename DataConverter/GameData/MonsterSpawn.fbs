@@ -1,0 +1,19 @@
+namespace GameData;
+
+table MonsterSpawn
+{
+	idx:uint;
+    monster_idx:uint;
+    pos_x:float;
+	pos_y:float;
+	pos_z:float;
+	yaw:float;
+}
+
+table MonsterSpawnTable
+{
+    monster_spawns:[MonsterSpawn];
+}
+
+root_type MonsterSpawnTable;
+file_identifier "MSPN";

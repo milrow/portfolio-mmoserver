@@ -10,22 +10,24 @@
 
 #include "GameObject.h"
 #include "Player.h"
+#include "Monster.h"
 
+#include "GameDataManager.h"
 
 using namespace std;
 
 struct PlayerPositionSnapshot
 {
-	uint64_t characterId;
+	uint32_t characterId;
 	Position position;
 };
 
 class ObjectManager
 {
 private:
-	atomic<uint64_t> _idGenerator{ 1 };
-	unordered_map<uint64_t, shared_ptr<GameObject>> _objects;
-	unordered_set<uint64_t> _dirtyPositionObjects;
+	atomic<uint32_t> _idGenerator{ 1 };
+	unordered_map<uint32_t, shared_ptr<GameObject>> _objects;
+	unordered_set<uint32_t> _dirtyPositionObjects;
 	shared_mutex _mutex;
 
 private:
@@ -42,14 +44,18 @@ public:
 	}
 
 public:
-	shared_ptr<Player> SpawnPlayer(shared_ptr<Session> session);
-	bool RemovePlayer(uint64_t playerId);
-	void Despawn(uint64_t objectId);
+	shared_ptr<Player> SpawnPlayer(shared_ptr<Session> session, uint64_t characterId, wstring name);
+	bool RemovePlayer(uint32_t playerId);
+	
+	shared_ptr<Monster> SpawnMonster(GameData::Monster& data);
+	
+	void Despawn(uint32_t objectId);
 
-	shared_ptr<GameObject> Find(uint64_t objectId);
+	shared_ptr<GameObject> Find(uint32_t objectId);
 
-
-	void UpdatePlayerPosition(uint64_t objectId, const Position& position);
+	void UpdatePlayerPosition(uint32_t objectId, const Position& position);
 	vector<PlayerPositionSnapshot> FlushDirtyPlayerPositions();
+
+	
 };
 

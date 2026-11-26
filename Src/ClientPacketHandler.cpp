@@ -2,7 +2,7 @@
 
 #include "ClientPacketHandler.gen.h"
 #include "SecurityManager.h"
-
+#include "CombatManager.h"
 
 //void ClientPacketHandler::BroadcastLeaveGame(uint32_t sessionId) {
 //	auto sendBufferRef = Handle_S2C_LeaveGame(sessionId);
@@ -184,12 +184,35 @@ bool ClientPacketHandler::Handle_C2S_EnterWorld(SessionRef& s, BYTE* b, int32_t 
 
 	}
 	
-	
-
-
-	
-
 	return false;
+}
+
+bool ClientPacketHandler::Handle_C2S_Attack(SessionRef& s, BYTE* b, int32_t l)
+{
+	try
+	{
+		Protocol::C2S_Attack packet;
+		if (packet.ParseFromArray(b, l) == false)
+		{
+			return false;
+		}
+
+		if (packet.attackerid() != s->_objectId)
+		{
+			return false;
+		}
+
+		vector<uint32_t> candidates(packet.candidate_target_ids().begin(), packet.candidate_target_ids().end());
+		
+		vector<DamageResult> results = CombatManager::GetInstance().TryAttack(packet.attackerid(), candidates, Direction(packet.dir_x(), packet.dir_y(), packet.dir_z()));
+		
+		//DamageResult combatResult = CombatManager::GetInstance().ResolveAttack();
+	}
+	catch (const std::exception& e)
+	{
+
+		return false;
+	}
 }
 #pragma endregion
 //

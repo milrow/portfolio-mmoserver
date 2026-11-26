@@ -2,16 +2,17 @@
 
 void InternalJobManager::Init()
 {
-	for (int i = 0; i < 4; ++i)
+	thread workerThread(&InternalJobManager::IntenalJobWorkerThread, this);
+	workerThread.detach();
+}
+
+void InternalJobManager::IntenalJobWorkerThread()
+{
+	while (true)
 	{
-		thread t([this]() {
-			while (true)
-			{
-				shared_ptr<IntenalJob> job = _queue.Pop();
-				if (!job) break;
-				//job->Execute();
-			}
-		});
-		t.detach();
+		shared_ptr<InternalJob> job = _queue.Pop();
+		if (!job) break;
+		
+		job->Excute();
 	}
 }

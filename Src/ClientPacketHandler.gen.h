@@ -14,6 +14,7 @@ private:
     static bool Handle_C2S_CharacterList(SessionRef& s, BYTE* b, int32_t l);
     static bool Handle_C2S_DeleteCharacter(SessionRef& s, BYTE* b, int32_t l);
     static bool Handle_C2S_EnterWorld(SessionRef& s, BYTE* b, int32_t l);
+    static bool Handle_C2S_Attack(SessionRef& s, BYTE* b, int32_t l);
 
 };
 

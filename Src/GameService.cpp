@@ -24,7 +24,7 @@ void GameService::MovePlayer(uint32_t objectId, Position& position)
 
 	SendPacketHandler::Broadcast(packet, Protocol::ID_S2C_BroadcastMove);
 
-	//ObjectManager::GetInstance().UpdatePlayerPosition();
+	ObjectManager::GetInstance().UpdatePlayerPosition(objectId, position);
 }
 
 void GameService::JumpPlayer(uint32_t sessionId)

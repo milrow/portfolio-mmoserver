@@ -95,7 +95,7 @@ protected:
 		_handlers[protocolId] = handler;
 	}
 
-	inline static array<PacketHandlerFunc, 65535> _handlers = {};
+	inline static array<PacketHandlerFunc, 65535>  _handlers = {};
 };
 
 

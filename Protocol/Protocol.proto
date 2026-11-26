@@ -32,6 +32,8 @@ enum ProtocolID {
   ID_C2S_EnterWorld = 116;
   ID_S2C_EnterWorld = 117;
   ID_D2S_EnterWorld = 1004;
+  ID_C2S_Attack = 118;
+  ID_S2C_AttackResult = 119;
 }
 
 message C2S_CreateAccount {
@@ -63,14 +65,14 @@ message C2S_Move {
 
 message S2C_BroadcastMove {
  uint32 objectId = 1;
- float posX = 2;
- float posY = 3;
- float posZ = 4;
- float yaw = 5;
+ string name = 2;
+ float posX = 3;
+ float posY = 4;
+ float posZ = 5;
+ float yaw = 6;
 }
 
 message C2S_Jump {
- uint32 objectId = 1;
 }
 
 message S2C_BroadcastJump {
@@ -124,7 +126,7 @@ message C2S_EnterWorld {
 
 message S2C_EnterWorld {
  uint32 result = 1;
- uint64 objectId = 2;
+ uint32 objectId = 2;
  WorldCharacter character = 3;
  float posX = 4;
  float posY = 5;
@@ -152,5 +154,43 @@ message WorldCharacter {
  uint32 id = 1;
  string name = 2;
  uint32 level = 3;
+ Stats stats = 4;
+}
+
+message Stats {
+ uint32 hp = 1;
+ uint32 max_hp = 2;
+ uint32 mp = 3;
+ uint32 max_mp = 4;
+ uint32 attack = 5;
+ uint32 defense = 6;
+ float speed = 7;
+}
+
+message S2C_SpawnPlayer {
+ uint32 objectId = 1;
+}
+
+message C2S_Attack {
+ uint32 attackerId = 1;
+ repeated uint32 candidate_target_Ids = 2;
+ float pos_x = 3;
+ float pos_y = 4;
+ float pos_z = 5;
+ float dir_x = 6;
+ float dir_y = 7;
+ float dir_z = 8;
+ uint32 client_action_Id = 9;
+}
+
+message S2C_AttackResult {
+ uint32 attackerId = 1;
+ uint32 attackId = 2;
+ uint32 clientActionId = 3;
+ repeated AttackHitResult hits = 4;
+}
+
+message AttackHitResult {
+ uint32 defenderId = 1;
 }
 
